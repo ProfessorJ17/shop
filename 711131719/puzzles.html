@@ -1,0 +1,472 @@
+<html><head>
+     <script type="text/javascript">document.addEventListener('contextmenu', function (e) {
+  e.preventDefault();
+  alert("Right-click is disabled on this page.");
+});
+document.onkeydown = function (e) {
+  if (e.keyCode == 123 || e.ctrlKey && e.keyCode == 85) {
+    e.preventDefault();
+    alert("Viewing source is disabled.");
+  }
+};</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lion 777</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Courier New', Courier, monospace;
+        background-color: black;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    .container {
+        text-align: center;
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        background: linear-gradient(45deg, rgba(0,255,255,0.1), rgba(255,0,255,0.1));
+        box-sizing: border-box;
+    }
+
+    .fixed-images {
+        display: none;
+        position: fixed;
+        top: 20px;
+        width: 100%;
+        pointer-events: none;
+        z-index: 100;
+    }
+
+    .lion-left {
+        position: absolute;
+        left: 20px;
+        width: 100px;
+        filter: drop-shadow(0 0 10px #0ff) drop-shadow(0 0 20px #f0f);
+        animation: neonPulse 2s infinite alternate;
+    }
+
+    .lion-right {
+        position: absolute;
+        right: 20px;
+        width: 100px;
+        filter: drop-shadow(0 0 10px #0ff) drop-shadow(0 0 20px #f0f);
+        animation: neonPulse 2s infinite alternate-reverse;
+    }
+
+    @keyframes neonPulse {
+        from {
+            filter: drop-shadow(0 0 10px #0ff) drop-shadow(0 0 20px #f0f);
+        }
+        to {
+            filter: drop-shadow(0 0 15px #39ff14) drop-shadow(0 0 25px #f0f);
+        }
+    }
+
+    h1.glitch {
+        color: #0ff;
+        font-size: 4em;
+        position: relative;
+        display: inline-block;
+        text-shadow: 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff;
+        margin-top: 60px;
+    }
+
+    h1.glitch:before,
+    h1.glitch:after {
+        content: attr(data-text);
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #f0f;
+        overflow: hidden;
+        clip: rect(0, 900px, 0, 0);
+        animation: glitch 3s infinite linear alternate-reverse;
+        text-shadow: 0 0 20px #f0f, 0 0 30px #f0f;
+    }
+
+    @keyframes glitch {
+        0% { clip: rect(42px, 9999px, 22px, 0); }
+        10% { clip: rect(12px, 9999px, 70px, 0); }
+        20% { clip: rect(35px, 9999px, 50px, 0); }
+        30% { clip: rect(50px, 9999px, 40px, 0); }
+        40% { clip: rect(20px, 9999px, 60px, 0); }
+        50% { clip: rect(30px, 9999px, 20px, 0); }
+        60% { clip: rect(10px, 9999px, 30px, 0); }
+        70% { clip: rect(25px, 9999px, 45px, 0); }
+        80% { clip: rect(15px, 9999px, 50px, 0); }
+        90% { clip: rect(5px, 9999px, 35px, 0); }
+        100% { clip: rect(0, 9999px, 20px, 0); }
+    }
+
+    nav ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    nav ul li {
+        display: inline;
+        margin: 0 15px;
+    }
+
+    nav ul li a {
+        color: #0ff;
+        text-decoration: none;
+        font-size: 1.2em;
+        transition: all 0.3s;
+        text-shadow: 0 0 10px #0ff;
+        padding: 10px;
+    }
+
+    nav ul li a:hover {
+        color: #39ff14;
+        text-shadow: 0 0 20px #39ff14;
+    }
+
+    footer {
+        margin-top: 50px;
+        padding-bottom: 30px;
+        color: #f0f;
+        text-shadow: 0 0 10px #f0f;
+    }
+
+    main {
+        margin-top: 40px;
+    }
+
+    main h2 {
+        color: #39ff14;
+        font-size: 2em;
+        margin-bottom: 20px;
+        text-shadow: 0 0 15px #39ff14;
+    }
+
+    main p {
+        font-size: 1.2em;
+        color: #fff;
+        margin-bottom: 20px;
+        text-shadow: 0 0 5px #fff;
+    }
+
+    blockquote {
+        font-size: 1.3em;
+        color: #f0f;
+        margin: 20px;
+        font-style: italic;
+        border-left: 3px solid #0ff;
+        padding-left: 20px;
+        text-shadow: 0 0 10px #f0f;
+        background: linear-gradient(90deg, rgba(255,0,255,0.1), transparent);
+    }
+
+    .section-title {
+        font-size: 2.5em;
+        color: #39ff14;
+        margin-top: 50px;
+        text-shadow: 0 0 15px #39ff14;
+    }
+
+    .section-image {
+        margin-top: 30px;
+        width: 80%;
+        max-width: 600px;
+        border: 5px solid #f0f;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.7);
+    }
+
+    .section-text {
+        font-size: 1.2em;
+        color: #fff;
+        margin: 20px;
+        text-shadow: 0 0 10px #fff;
+    }
+
+    .image-block {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 30px;
+    }
+
+    .image-block img {
+        width: 45%;
+        max-width: 400px;
+        border: 3px solid #39ff14;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        transition: transform 0.3s;
+    }
+
+    .image-block img:hover {
+        transform: scale(1.1);
+    }
+
+    .random-blockquote {
+        font-size: 1.2em;
+        color: #f0f;
+        background: rgba(0, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0ff;
+        margin: 30px 0;
+    }
+
+    .random-text {
+        font-size: 1.1em;
+        color: #39ff14;
+        margin-top: 20px;
+        text-shadow: 0 0 15px #39ff14;
+    }
+
+    .puzzle-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 40px;
+        margin: 40px auto;
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .puzzle-item {
+        background: rgba(0, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        border: 2px solid #0ff;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .puzzle-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px #0ff;
+    }
+
+    .puzzle-item a {
+        color: #39ff14;
+        text-decoration: none;
+        font-size: 1.5em;
+        text-shadow: 0 0 10px #39ff14;
+        margin-bottom: 20px;
+        padding: 15px;
+    }
+
+    .puzzle-item a:hover {
+        color: #f0f;
+        text-shadow: 0 0 15px #f0f;
+    }
+
+    .puzzle-image {
+        width: 600px;
+        height: 300px;
+        border-radius: 10px;
+        margin: 15px 0;
+        border: 2px solid #39ff14;
+        box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    }
+
+    .puzzle-description {
+        color: #ccc;
+        font-size: 0.9em;
+        line-height: 1.6;
+        margin-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+        h1.glitch {
+            font-size: 2em;
+            margin-top: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav ul li {
+            margin: 5px 0;
+        }
+
+        nav ul li a {
+            font-size: 1em;
+        }
+
+        .puzzle-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 0 10px;
+        }
+
+        .puzzle-item {
+            padding: 15px;
+        }
+
+        .puzzle-image {
+            width: 100%;
+            height: auto;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+        }
+
+        .section-text {
+            font-size: 1em;
+            margin: 10px;
+        }
+
+        blockquote {
+            margin: 10px;
+            font-size: 1.1em;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding-bottom: 20px;
+        }
+
+        .random-blockquote {
+            padding: 15px;
+            font-size: 1em;
+        }
+    }
+
+    p, .puzzle-description {
+        line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+    <div class="fixed-images">
+        <img src="https://i.imgur.com/LeHxKpE.jpeg" alt="Lion emblem in cyberpunk style" class="lion-left" width="100" height="100">
+        <img src="https://i.imgur.com/LeHxKpE.jpeg" alt="Lion 777 logo in cyberpunk style" class="lion-right" width="100" height="100">
+    </div>
+    <div class="container">
+        <div id="header-include"></div>
+        <header>
+            <h1 class="glitch" data-text="Lion 777">Lion 777</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Welcome</a></li>
+                    <li><a href="pride">Pride</a></li>
+                    <li><a href="arcana">Arcana</a></li>
+                    <li><a href="libersecundus.html">Liber Secudus</a></li>
+                    <li><a href="initiation.html">Initiation</a></li>
+                    <li><a href="puzzles.html">Puzzles</a></li>
+                    <li><a href="../about.html">About</a></li>
+                </ul>
+            </nav>
+        </header>
+        <h2 class="section-title">Test your might! </h2>
+        <a href="lion777archive.html">2015-2024 Puzzle Archive</a>
+        <div class="puzzle-grid">
+            <div class="puzzle-item">
+                <a href="../puzzle/1.html">
+                    Puzzle 1 &#x1f9e9;
+                    <p class="puzzle-description">A Cyrptographic Puzzle about shapes and numbers. </p>
+                    <img src="https://i.imgur.com/SxG6Qi1.png" alt="Abstract digital labyrinth with neon lights" class="puzzle-image" width="200" height="200">
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/2.html">
+                    Puzzle 2 &#x1f9e9; <br>
+                    <br>
+                    <img src="https://i.imgur.com/zXAqVzV.png" alt="Floating geometric symbols in virtual space" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Binary Cryptographic Puzzle</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/3.html">
+                    Puzzle 3 &#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                    <img src="https://i.imgur.com/4eDdtiy.png" alt="Holographic encryption patterns" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Binary Sequence Puzzle</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/4.html">
+                    Puzzle 4 &#x1f9e9;&#x1f9e9; <br>
+                    <br>
+                    <img src="https://i.imgur.com/CDCFnIg.png" alt="Neural network visualization" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Alchemic Puzzle</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/5.html">
+                    Puzzle 5 &#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                    <img src="https://i.imgur.com/olHxD8t.png" alt="Time-bending fractal patterns" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Primes and SSH</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/6.html">
+                    Puzzle 6 &#x1f9e9;&#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                    <img src="https://i.imgur.com/wgZo7LP.png" alt="Quantum energy fields" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Marianas Web Login</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="../puzzle/7.html">
+                    Puzzle 7 &#x1f9e9;&#x1f9e9;&#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                    <img src="https://i.imgur.com/nrQkAn1.png" alt="Virtual reality gateway" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Quantum D-wave BTC Hacking</p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="puzzle8.html">
+                    Puzzle 8 &#x1f9e9;&#x1f9e9;&#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                    <img src="https://i.imgur.com/cu01eqK.png" alt="Digital consciousness stream" class="puzzle-image" width="200" height="200">
+                    <p class="puzzle-description">Neural Netwrok Challenge </p>
+                </a>
+            </div>
+            <div class="puzzle-item">
+                <a href="puzzle9.html">
+                    Puzzle 9 &#x1f9e9;&#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                </a>
+                <img src="https://i.imgur.com/CseuCZm.png" alt="Cyber-mystical symbols" class="puzzle-image" width="200" height="200">
+                <p class="puzzle-description">Esoteric Puzzle</p>
+            </div>
+            <div class="puzzle-item">
+                <a href="puzzle10.html">
+                    Puzzle 10 &#x1f9e9;&#x1f9e9;&#x1f9e9;&#x1f9e9;&#x1f9e9;<br>
+                    <br>
+                </a>
+                <p class="puzzle-description">Enter the final gateway. Achieve complete digital transcendence.</p>
+                <img src="https://i.imgur.com/4ZUxmpn.png" alt="Final digital enlightenment portal" class="puzzle-image" width="200" height="200">
+                <p class="puzzle-description">777 Awaits.</p>
+            </div>
+        </div>
+    </div>
+    <div id="footer-include"></div>
+    <script>
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+    <script>
+        async function loadIncludes() {
+          try {
+            // Load header
+            const headerResp = await fetch('../header.html');
+            const headerHtml = await headerResp.text();
+            document.getElementById('header-include').innerHTML = headerHtml;
+
+            // Load footer  
+            const footerResp = await fetch('../footer.html');
+            const footerHtml = await footerResp.text();
+            document.getElementById('footer-include').innerHTML = footerHtml;
+          } catch (err) {
+            console.error('Error loading includes:', err);
+          }
+        }
+
+        // Call load function when DOM ready
+        document.addEventListener('DOMContentLoaded', loadIncludes);
+    </script>
+</body>
+</html>

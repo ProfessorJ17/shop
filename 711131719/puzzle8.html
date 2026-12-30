@@ -1,0 +1,312 @@
+<html><head><meta charset="UTF-8"><title>Neural Network Puzzle Challenge </title>
+    <script type="text/javascript">
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert("Right-click is disabled on this page.");
+        });
+
+        // Disable 'View Source' through the F12 and Ctrl+U keys
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && e.keyCode == 85)) {
+                e.preventDefault();
+                alert("Viewing source is disabled.");
+            }
+        }
+    </script>
+  <style>
+    body {
+      background-color: #000;
+      color: #00ffff;
+      font-family: 'Courier New', monospace;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .glitch {
+      animation: glitch 1s linear infinite;
+      text-shadow: 
+        2px 2px #ffd700,
+        -2px -2px #00ffff;
+    }
+
+    @keyframes glitch {
+      2%, 64% {
+        transform: translate(2px,0) skew(0deg);
+      }
+      4%, 60% {
+        transform: translate(-2px,0) skew(0deg);
+      }
+      62% {
+        transform: translate(0,0) skew(5deg); 
+      }
+    }
+
+    .neon-box {
+      border: 2px solid #00ffff;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 
+        0 0 10px #00ffff,
+        inset 0 0 10px #00ffff;
+      position: relative;
+      background: rgba(0,255,255,0.05);
+    }
+
+    .gold-text {
+      color: #ffd700;
+      text-shadow: 0 0 10px #ffd700;
+    }
+
+    .puzzle-input {
+      background: #000;
+      border: 1px solid #00ffff;
+      color: #00ffff;
+      padding: 10px;
+      width: 100%;
+      margin: 10px 0;
+      font-family: 'Courier New', monospace;
+    }
+
+    .binary-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.1;
+      z-index: -1;
+      font-size: 10px;
+      overflow: hidden;
+    }
+
+    .submit-btn {
+      background: #000;
+      color: #00ffff;
+      border: 1px solid #00ffff;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 10px 5px;
+    }
+
+    .submit-btn:hover {
+      background: #00ffff;
+      color: #000;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    .level {
+      display: none;
+    }
+
+    .level.active {
+      display: block;
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #001414;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .progress {
+      height: 100%;
+      background: #00ffff;
+      width: 10%;
+      transition: width 0.5s;
+      box-shadow: 0 0 10px #00ffff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="binary-background" id="binary"></div>
+
+<div class="container">
+  <h1 class="glitch">NEURAL NETWORK CHALLENGE v8.8.8</h1>
+  
+  <div class="progress-bar">
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div id="level1" class="level active">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 1: Quantum Encryption Sequence</h2>
+      <p>Decode the following sequence using advanced mathematical principles:</p>
+      <p>Given the sequence: <span class="gold-text">8, 13, 21, 34, ?, 89</span></p>
+      <p>Apply the quantum transformation: f(n) = (φ^n - (-φ)^-n)/√5</p>
+      <input type="text" class="puzzle-input" id="answer1" placeholder="Enter the missing number...">
+    </div>
+  </div>
+
+  <div id="level2" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 2: Neural Pattern Recognition</h2>
+      <p>Complete the pattern matrix:</p>
+      <pre>
+2  5  10  17
+4  9  16  25
+8  15 24  35
+16 23 ?  47
+      </pre>
+      <input type="text" class="puzzle-input" id="answer2" placeholder="Enter the missing number...">
+    </div>
+  </div>
+
+  <div id="level3" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 3: Quantum Entanglement Cipher</h2>
+      <p>Decrypt the following quantum state equation:</p>
+      <p>|ψ⟩ = α|0⟩ + β|1⟩, where:</p>
+      <p>α² + β² = 1</p>
+      <p>If α = 0.6, calculate β to maintain quantum coherence</p>
+      <input type="text" class="puzzle-input" id="answer3" placeholder="Enter β value to 3 decimal places...">
+    </div>
+  </div>
+
+  <div id="level4" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 4: AI Neural Pathway Optimization</h2>
+      <p>Given a neural network with weights:</p>
+      <pre>
+[0.3  0.5  0.8]
+[0.4  0.7  ?  ]
+[0.2  0.6  0.9]
+      </pre>
+      <p>Calculate the missing weight to maximize network efficiency using the golden ratio (φ)</p>
+      <input type="text" class="puzzle-input" id="answer4" placeholder="Enter the optimal weight...">
+    </div>
+  </div>
+
+  <div id="level5" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 5: Cryptographic Hash Sequence</h2>
+      <p>Complete the hash sequence based on prime factorization:</p>
+      <p>2¹ × 3² = 18</p>
+      <p>2² × 3¹ = 12</p>
+      <p>2³ × 3⁰ = 8</p>
+      <p>2⁴ × 3? = 48</p>
+      <input type="text" class="puzzle-input" id="answer5" placeholder="Enter the missing exponent...">
+    </div>
+  </div>
+
+  <div id="level6" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 6: Quantum Superposition Matrix</h2>
+      <p>Given the following quantum state transitions:</p>
+      <pre>
+|ψ₁⟩ → |ψ₂⟩: +3i
+|ψ₂⟩ → |ψ₃⟩: -2 + i
+|ψ₃⟩ → |ψ₄⟩: 4 - 2i
+|ψ₄⟩ → |ψ₅⟩: ?
+      </pre>
+      <p>Calculate the final transition value to maintain complex unity.</p>
+      <input type="text" class="puzzle-input" id="answer6" placeholder="Enter in format: a + bi or a - bi">
+    </div>
+  </div>
+
+  <div id="level7" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 7: Recursive Neural Entropy</h2>
+      <p>Analyze the recursive pattern:</p>
+      <pre>
+f(1) = 1
+f(2) = f(1) + 3 = 4
+f(3) = f(2) + f(1) + 5 = 10
+f(4) = f(3) + f(2) + f(1) + 7 = ?
+      </pre>
+      <input type="text" class="puzzle-input" id="answer7" placeholder="Calculate f(4)...">
+    </div>
+  </div>
+
+  <div id="level8" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 8: Hyperdimensional Vector Analysis</h2>
+      <p>In a 4D hypercube, calculate the missing coordinate:</p>
+      <p>Point A: (2, 4, 6, 8)</p>
+      <p>Point B: (3, 6, 9, 12)</p>
+      <p>Point C: (4, 8, 12, 16)</p>
+      <p>Find the value for the unknown coordinate: (5, 10, ?, 20)</p>
+      <input type="text" class="puzzle-input" id="answer8" placeholder="Enter missing coordinate value...">
+    </div>
+  </div>
+
+  <div id="level9" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 9: Neural Network Frequency Analysis</h2>
+      <p>Given the following signals:</p>
+      <p>Signal A: 4Hz, Signal B: 8Hz, Signal C: 12Hz</p>
+      <p>What is the dominant frequency of the combined signal?</p>
+      <input type="text" class="puzzle-input" id="answer9" placeholder="Enter the dominant frequency...">
+    </div>
+  </div>
+
+  <div id="level10" class="level">
+    <div class="neon-box">
+      <h2 class="gold-text">Level 10: Ultimate Neural Encryption</h2>
+      <p>Decode the encrypted message:</p>
+      <p><span class="gold-text">”Evhf!Ivnz!Puvm!”</span></p>
+      <p>Apply the Caesar cipher with a shift of 7.</p>
+      <input type="text" class="puzzle-input" id="answer10" placeholder="Enter the decoded message...">
+    </div>
+  </div>
+
+  <div class="submit-btn" id="submitBtn">Submit Answer</div>
+  <div id="nextBtn" class="submit-btn" style="display:none;">Next Level</div>
+</div>
+
+<script>
+  const answers = {
+    level1: '55',
+    level2: '36',
+    level3: '0.8',
+    level4: '1.6',
+    level5: '2',
+    level6: '6 + 2i',
+    level7: '16',
+    level8: '10',
+    level9: '24Hz',
+    level10: 'This!Is!Fun!',
+  };
+
+  let currentLevel = 1;
+
+  document.getElementById('submitBtn').addEventListener('click', function() {
+    const userAnswer = document.getElementById(`answer${currentLevel}`).value.trim().toLowerCase();
+    if (userAnswer === answers[`level${currentLevel}`].toLowerCase()) {
+      document.getElementById(`level${currentLevel}`).classList.remove('active');
+      currentLevel++;
+      if (currentLevel <= 10) {
+        document.getElementById(`level${currentLevel}`).classList.add('active');
+        document.getElementById('nextBtn').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'block';
+      } else {
+        document.getElementById('nextBtn').innerHTML = 'You Win!';
+        document.getElementById('nextBtn').style.display = 'block';
+        document.getElementById('submitBtn').style.display = 'none';
+        // Add delay and redirect after winning
+        setTimeout(() => {
+          window.location.href = 'puzzle9.html';
+        }, 2000); // Redirects after 2 seconds
+      }
+      updateProgress();
+    } else {
+      alert("Incorrect answer, try again!");
+    }
+  });
+
+  function updateProgress() {
+    document.getElementById('progress').style.width = (currentLevel * 10) + '%';
+  }
+</script>
+
+</body>
+</html>

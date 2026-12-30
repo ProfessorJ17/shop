@@ -1,0 +1,512 @@
+<html>
+<head>
+  <base href=".">
+  <title>Cyberpunk Neon Menu</title>
+  <style>
+    :root {
+      --neon-pink: #ff2d55;
+      --neon-blue: #00ff9f;
+      --neon-purple: #b537f2;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0a0a0a;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      padding-top: 70px;
+    }
+
+    .cyber-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(transparent 0%, rgba(0,255,159,0.1) 10%, transparent 20%),
+        linear-gradient(90deg, transparent 0%, rgba(255,45,85,0.1) 10%, transparent 20%);
+      background-size: 100px 100px;
+      animation: gridMove 20s linear infinite;
+      z-index: 0;
+    }
+
+    .mod-grid, .reward-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      width: 100%;
+      max-width: 1400px;
+      z-index: 1;
+      justify-content: center;
+    }
+
+    .mod-card {
+      background: rgba(20, 20, 20, 0.8);
+      border: 2px solid var(--neon-blue);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .mod-card:hover, .reward-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 0 20px var(--neon-blue);
+    }
+
+    .mod-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .mod-tag {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      animation: glowPulse 2s infinite;
+    }
+
+    .tag-minecraft { background: linear-gradient(45deg, #4CAF50, #2E7D32); }
+    .tag-roblox { background: linear-gradient(45deg, #2196F3, #1565C0); }
+    .tag-gta { background: linear-gradient(45deg, #F44336, #C62828); }
+    .tag-fortnite { background: linear-gradient(45deg, #9C27B0, #6A1B9A); }
+
+    .mod-content {
+      padding: 1.5rem;
+    }
+
+    .mod-title {
+      font-size: 1.2rem;
+      margin: 0 0 1rem 0;
+      color: var(--neon-blue);
+      text-shadow: 0 0 5px var(--neon-blue);
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 100px; }
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+      50% { box-shadow: 0 0 20px rgba(255,255,255,0.8); }
+      100% { box-shadow: 0 0 5px rgba(255,255,255,0.5); }
+    }
+
+    .neon-text {
+      font-size: 3rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      position: relative;
+      margin-top: 10px;
+      z-index: 1;
+      color: #fff;
+      text-shadow:
+        0 0 5px rgba(255,45,85,0.8),
+        0 0 10px rgba(0,255,159,0.8),
+        0 0 15px rgba(181,55,242,0.8);
+      letter-spacing: 0.1em;
+    }
+
+    .neon-text::before {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      color: #fff;
+      filter: blur(15px);
+      z-index: -1;
+    }
+
+    .game-types {
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 2rem;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 3px rgba(255,45,85,0.5),
+                   0 0 5px rgba(0,255,159,0.5),
+                   0 0 8px rgba(181,55,242,0.5);
+    }
+
+    .navbar {
+      background-color: #0a0a0a; 
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 9999;
+      margin-bottom: 20px;
+      border-bottom: 2px solid rgba(0,255,159,0.1); 
+    }
+
+    .navbar a {
+      color: #fff;
+      text-align: center;
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 16px;
+      margin: 5px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      position: relative;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0,255,159,0.1);
+      background: #0a0a0a;
+    }
+
+    .navbar a:hover {
+      color: #00ffff; 
+      text-shadow: 0 0 5px #00ffff;
+      background: rgba(0,255,255,0.05);
+      border-color: #00ffff;
+    }
+
+    .navbar a::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 5px rgba(0,255,255,0.5),
+                  0 0 10px rgba(0,255,0,0.5),
+                  0 0 15px rgba(255,0,255,0.5);
+      animation: none;
+    }
+
+    .reward-container {
+      margin-top: 2rem;
+      z-index: 1;
+    }
+
+    .reward-card {
+      background: rgba(20, 20, 20, 0.8);
+      border: 2px solid var(--neon-pink);
+      border-radius: 10px;
+      padding: 1.5rem;
+      width: 300px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative; 
+    }
+
+    .reward-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px var(--neon-pink);
+    }
+
+    .reward-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 1rem;
+    }
+
+    .reward-link {
+      color: var(--neon-blue);
+      text-decoration: none;
+      font-size: 1.2rem;
+      display: block;
+      margin-top: 1rem;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .reward-link:hover {
+      color: var(--neon-pink);
+      text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    .rating-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: var(--neon-purple);
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px;
+      }
+      
+      .navbar a {
+        font-size: 14px;
+        padding: 10px 15px;
+      }
+      
+      .reward-card {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      body {
+        padding-top: 130px;
+      }
+    }
+    
+    .info-text {
+      font-size: 1.125rem; 
+      line-height: 1.6;
+      color: #eee;
+      text-align: center;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: rgba(20, 20, 20, 0.6);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="cyber-container">
+  <div class="cyber-grid"></div>
+
+  <div class="navbar">
+    <a href="free.html">Offerwall</a>
+    <a href="survey.html">Free Cash</a> 
+    <a href="gamemods.html">Game Mods</a>
+    <a href="mysterybox.html">Mystery Boxs</a>
+    <a href="donate.html">Donate</a>
+  </div>
+
+  <h1 class="neon-text" data-text="FREE CASH NOW!">FREE CASH NOW!</h1>
+  
+  <div class="info-text">
+    Doing surveys, playing games, and watching videos is a great way to make extra money with minimal effort and flexibility. You can easily earn $100 a month, and as you get better, the potential increases. Plus, you get access to previews of new movies, shows, games, and ads before anyone else as an incentive. On top of that, you can earn bonus referral earnings by simply sharing with others—doing nothing extra! It's a fun, simple way to supplement your income during free time.
+  </div>
+
+  <div class="reward-container">
+    <div class="reward-card">
+      <span class="rating-badge">10/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-pink)" font-size="14">FC</text>
+        <path d="M30 50 L45 65 L70 35" stroke="var(--neon-blue)" stroke-width="2" fill="none"/>
+      </svg>
+      <h3 style="color: var(--neon-pink)">FreeCash</h3>
+      <p>Earn free cash rewards daily!</p>
+      <a href="https://freecash.com/r/102547948682969077808" target="_blank" class="reward-link">Get Started</a>
+    </div>
+    
+    <div class="reward-card">
+      <span class="rating-badge">10/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-purple)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-purple)" font-size="14">PR</text>
+        <polygon points="30,70 50,30 70,70" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-purple)">PrizeRebel</h3>
+      <p>Complete tasks, get rewarded!</p>
+      <a href="https://www.prizerebel.com/index.php?r=ninjalotus4life" target="_blank" class="reward-link">Start Earning</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">10/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-blue)" font-size="14">SB</text>
+        <path d="M35 65 L45 45 L55 55 L65 35" stroke="var(--neon-pink)" stroke-width="2" fill="none"/>
+      </svg>
+      <h3 style="color: var(--neon-blue)">SwagBucks</h3>
+      <p>Earn rewards and gift cards!</p>
+      <a href="https://www.swagbucks.com/profile/r_168853331?rp=1" target="_blank" class="reward-link">Join Now</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">9.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-pink)" font-size="14">RG</text>
+        <rect x="30" y="30" width="40" height="40" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-pink)">Richie Games</h3>
+      <p>Play games and get prizes!</p>
+      <a href="https://app.richie.games/IN1W/referral?af_sub1=vQvLGpCsOo" target="_blank" class="reward-link">Play Now</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">9.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-purple)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-purple)" font-size="14">CG</text>
+        <path d="M30 30 L70 70 M70 30 L30 70" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-purple)">Cash Giraffe</h3>
+      <p>Earn by playing games!</p>
+      <a href="https://affiliate.justtrack.io/android/cashgiraffe.app/328e7371-f9b1-468a-bcf3-ea6f1ab24b9d?channel=intent" target="_blank" class="reward-link">Download App</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">9.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-blue)" font-size="14">CC</text>
+        <polygon points="50,25 75,75 25,75 50,50" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-blue)">Cash Cow</h3>
+      <p>Get rewards for your time!</p>
+      <a href="https://affiliate.justtrack.io/android/cashcow.app/a513b4e6-7adf-4dda-80fe-a695c756a40b?channel=intent" target="_blank" class="reward-link">Install Now</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">9/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-pink)" font-size="14">CF</text>
+        <polygon points="50,20 80,40 50,60 20,40" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-pink)">CashFlipz</h3>
+      <p>Win cash prizes!</p>
+      <a href="https://cashflipz.com/r/5kosx3yq" target="_blank" class="reward-link">Join & Win</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">9/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-purple)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-purple)" font-size="14">BP</text>
+        <polyline points="30,70 50,30 70,70" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-purple)">BestPlay</h3>
+      <p>Discover new games & earn!</p>
+      <a href="https://bestplay.onelink.me/IZ8a/referral" target="_blank" class="reward-link">Explore Games</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">8.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-blue)" font-size="14">CD</text>
+        <path d="M30 35 C 50 25, 50 75, 70 65" stroke="var(--neon-pink)" stroke-width="2" fill="none"/>
+      </svg>
+      <h3 style="color: var(--neon-blue)">CashDay</h3>
+      <p>Daily cash rewards!</p>
+      <a href="https://cashday.org/?r=401C0A92E7" target="_blank" class="reward-link">Claim Daily</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">8/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-pink)" font-size="14">CR</text>
+        <polyline points="30,35 50,25 70,35 50,75" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-pink)">Current Rewards</h3>
+      <p>Music & rewards together!</p>
+      <a href="https://crrnt.me/tPFG3zDsLQb" target="_blank" class="reward-link">Listen & Earn</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">7.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-purple)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-purple)" font-size="14">TR</text>
+        <polygon points="50,30 70,70 30,70" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-purple)">Tyr Rewards</h3>
+      <p>Your opinion matters, get paid!</p>
+      <a href="https://tyrrewards.acmosoft.com/invite/1417763" target="_blank" class="reward-link">Share Opinion</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">7.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-blue)" font-size="14">MM</text>
+        <rect x="35" y="35" width="30" height="30" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-blue)">Make Money</h3>
+      <p>Simple tasks, real cash!</p>
+      <a href="https://make-money.one/get/kh4f2e6n0pl" target="_blank" class="reward-link">Start Tasks</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">7.5/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-pink)" font-size="14">CD</text>
+        <path d="M30 70 C40 60, 60 60, 70 70 L70 30 C60 40, 40 40, 30 30 Z" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-pink)">CashDream</h3>
+      <p>Dreams do come true!</p>
+      <a href="https://cashdreaminvite.org/?code=88657698A" target="_blank" class="reward-link">Enter Dreamland</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">7/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-purple)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-purple)" font-size="14">EB</text>
+        <polyline points="30,35 50,25 70,35" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-purple)">EasyBucks</h3>
+      <p>Easy tasks, easy bucks!</p>
+      <a href="https://www.easybucks.app/?cmd=sb-register&rb=199150291&cmp=197&cxid=2002-app" target="_blank" class="reward-link">Get Easy Bucks</a>
+    </div>
+
+    <div class="reward-card">
+      <span class="rating-badge">7/10</span>
+      <svg class="reward-icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--neon-blue)" stroke-width="2"/>
+        <text x="50" y="55" text-anchor="middle" fill="var(--neon-blue)" font-size="14">CL</text>
+        <path d="M30 30 L50 20 L70 30 L70 70 L50 80 L30 70 Z" fill="none" stroke="var(--neon-pink)" stroke-width="2"/>
+      </svg>
+      <h3 style="color: var(--neon-blue)">CashLand</h3>
+      <p>Land of opportunities!</p>
+      <a href="https://cashlandfriend.net/?code=2EAA6C32" target="_blank" class="reward-link">Explore Land</a>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.reward-card').forEach(card => {
+      card.addEventListener('mouseover', () => {
+        card.style.transform = 'translateY(-5px) scale(1.02)';
+      });
+      card.addEventListener('mouseout', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+  </script>
+</div>
+</body>
+</html>
